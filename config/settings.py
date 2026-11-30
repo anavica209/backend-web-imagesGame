@@ -1,7 +1,11 @@
 from pathlib import Path
+import os
+
+from dotenv import load_dotenv
 
 # Base directory of the Django project.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = "django-insecure-change-me"
 DEBUG = True
@@ -55,8 +59,13 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "data" / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_DB", "backend"),
+        "USER": os.getenv("POSTGRES_USER", "backend"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", "backend"),
+        "HOST": os.getenv("POSTGRES_HOST", "127.0.0.1"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
+        "CONN_MAX_AGE": int(os.getenv("POSTGRES_CONN_MAX_AGE", "60")),
     }
 }
 

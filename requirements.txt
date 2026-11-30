@@ -8,3 +8,4 @@ chromadb>=0.4.0
 pypdf>=4.0.0
 python-dotenv>=1.0.0
 sentence-transformers>=2.2.2
+psycopg[binary]>=3.2,<4.0
