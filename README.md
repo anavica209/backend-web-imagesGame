@@ -20,7 +20,9 @@ Copy `.env.example` to `.env` and add your Groq API key:
 Copy-Item .env.example .env
 ```
 
-Then set `GROQ_API_KEY` in `.env`. Keep `.env` private; it is excluded by `.gitignore`.
+Then set `GROQ_API_KEY` in `.env`. The chatbot defaults to the Groq model
+`openai/gpt-oss-20b`; set `GROQ_MODEL` to another model ID if your Groq account
+has access to a different model. Keep `.env` private; it is excluded by `.gitignore`.
 
 ## Configure PostgreSQL
 The application and PostgreSQL run together in Docker Compose. Copy

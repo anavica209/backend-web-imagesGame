@@ -183,6 +183,20 @@ def chat(request):
     started_at = time.perf_counter()
     user_message = request.data.get("mensaje") or request.data.get("message")
     current_shape = request.data.get("figura_actual") or request.data.get("current_shape")
+    current_challenge_id = request.session.get("current_challenge_id")
+    if current_challenge_id:
+        try:
+            current_challenge_id = uuid.UUID(str(current_challenge_id))
+        except ValueError:
+            current_challenge_id = None
+        if current_challenge_id:
+            try:
+                current_shape = ImageTask.objects.get(
+                    pk=current_challenge_id,
+                    status="completed",
+                ).correct_answer
+            except ImageTask.DoesNotExist:
+                pass
 
     logger.info(
         "chat_interaction_received request_id=%s method=%s path=%s user_message=%s current_shape=%s",
